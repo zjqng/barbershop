@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="shop-name">某某理发店</view>
+    <view class="shop-info">专业理发 · 品质服务</view>
+    <!-- 用户信息 -->
+    <view class="user-badge">
+      <view class="user-avatar-wrap">
+        <image wx:if="{{avatarUrl}}" class="user-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <open-data wx:else type="userAvatarUrl" class="user-avatar" />
+      </view>
+      <text class="user-name">{{nickname}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="entry-item" bindtap="goToBooking">
+      <view class="entry-icon" style="background: #409EFF">
+        <text>📅</text>
+      </view>
+      <text class="entry-text">立即预约</text>
+    </view>
+    <view class="entry-item" bindtap="goToMember">
+      <view class="entry-icon" style="background: #67C23A">
+        <text>💳</text>
+      </view>
+      <text class="entry-text">会员卡</text>
+    </view>
+    <view class="entry-item" bindtap="goToProduct">
+      <view class="entry-icon" style="background: #E6A23C">
+        <text>🛒</text>
+      </view>
+      <text class="entry-text">商品</text>
+    </view>
+  </view>
+
+  <!-- 服务项目 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">热门服务</text>
+    </view>
+    <view class="service-list">
+      <view class="service-item" wx:for="{{services}}" wx:key="id" bindtap="goToBooking">
+        <view class="service-img">
+          <image wx:if="{{item.coverImg}}" src="{{item.coverImg}}" mode="aspectFill" />
+          <view wx:else class="service-img-default">{{item.firstChar}}</view>
+        </view>
+        <view class="service-info">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.description}}</text>
+          <view class="service-bottom">
+            <text class="price">¥{{item.price}}</text>
+            <text class="duration">{{item.duration}}分钟</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 理发师 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">理发师团队</text>
+    </view>
+    <scroll-view scroll-x class="staff-scroll">
+      <view class="staff-list">
+        <view class="staff-item" wx:for="{{staffs}}" wx:key="id">
+          <view class="staff-avatar-wrap">
+            <image wx:if="{{item.avatarUrl}}" class="staff-avatar" src="{{item.avatarUrl}}" />
+            <view wx:else class="staff-avatar-default">{{item.displayName}}</view>
+          </view>
+          <text class="staff-name">{{item.name}}</text>
+          <text class="staff-level">{{item.skillLevel === 3 ? '高级' : item.skillLevel === 2 ? '中级' : '初级'}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

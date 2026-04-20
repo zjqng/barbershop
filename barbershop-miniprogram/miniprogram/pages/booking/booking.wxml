@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 服务选择 -->
+  <view class="card">
+    <view class="card-title">选择服务</view>
+    <view class="service-grid">
+      <view
+        class="service-chip {{currentService && currentService.id === item.id ? 'active' : ''}}"
+        wx:for="{{services}}"
+        wx:key="id"
+        bindtap="selectService"
+        data-item="{{item}}"
+      >
+        {{item.name}} ¥{{item.price}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 理发师选择 -->
+  <view class="card">
+    <view class="card-title">选择理发师</view>
+    <view class="staff-grid">
+      <view
+        class="staff-item {{currentStaff && currentStaff.id === item.id ? 'active' : ''}}"
+        wx:for="{{staffs}}"
+        wx:key="id"
+        bindtap="selectStaff"
+        data-item="{{item}}"
+      >
+        <view class="staff-avatar-wrap">
+          <image wx:if="{{item.avatarUrl}}" class="staff-avatar" src="{{item.avatarUrl}}" />
+          <view wx:else class="staff-avatar-default">{{item.displayName}}</view>
+        </view>
+        <text class="staff-name">{{item.name}}</text>
+        <text class="staff-level">{{item.skillLevel === 3 ? '高级' : item.skillLevel === 2 ? '中级' : '初级'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间选择 -->
+  <view class="card">
+    <view class="card-title">选择时间</view>
+    <picker mode="date" bindchange="onDateChange" value="{{currentDate}}">
+      <view class="date-picker">
+        <text>{{currentDate || '选择日期'}}</text>
+        <text class="icon">›</text>
+      </view>
+    </picker>
+    <view class="time-slots" wx:if="{{currentDate}}">
+      <view
+        class="time-slot {{selectedSlot === item ? 'active' : ''}}"
+        wx:for="{{timeSlots}}"
+        wx:key="index"
+        bindtap="selectSlot"
+        data-slot="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card remark-card">
+    <view class="card-title">备注</view>
+    <textarea class="remark-textarea" placeholder="可选，如过敏史、特殊需求等" bindinput="onRemarkInput" maxlength="200" auto-height />
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <view class="price-info">
+      <text class="label">应付:</text>
+      <text class="price">¥{{currentService ? currentService.price : 0}}</text>
+    </view>
+    <view class="btn-submit {{canSubmit ? '' : 'disabled'}}" bindtap="handleSubmit">
+      提交预约
+    </view>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 会员卡展示 -->
+  <view class="card-display" wx:if="{{cards.length > 0}}">
+    <view class="card-item" wx:for="{{cards}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-name">{{item.cardName}}</text>
+        <text class="card-level">{{item.cardType === 'GOLDEN' ? '金卡' : item.cardType === 'SILVER' ? '银卡' : '普卡'}}</text>
+      </view>
+      <view class="card-no">{{item.cardNo}}</view>
+      <view class="card-balance">
+        <text class="balance-label">余额</text>
+        <text class="balance-value">¥{{item.balance}}</text>
+      </view>
+      <view class="card-discount">{{item.discountRate * 10}}折</view>
+    </view>
+  </view>
+
+  <!-- 无卡时 -->
+  <view class="empty-card" wx:if="{{cards.length === 0}}">
+    <view class="empty-icon">💳</view>
+    <text class="empty-text">您还没有会员卡</text>
+    <view class="btn-primary" bindtap="showOpenCard">立即办卡</view>
+  </view>
+
+  <!-- 充值入口 -->
+  <view class="card recharge-card" wx:if="{{cards.length > 0}}" bindtap="showRecharge">
+    <view class="recharge-left">
+      <text class="recharge-icon">💰</text>
+      <text class="recharge-text">会员充值</text>
+    </view>
+    <text class="recharge-arrow">›</text>
+  </view>
+
+  <!-- 充值规则 -->
+  <view class="rules-section" wx:if="{{showRules}}">
+    <view class="rules-header">
+      <text class="section-title">选择充值金额</text>
+      <text class="close-btn" bindtap="hideRecharge">✕</text>
+    </view>
+    <view class="rule-list">
+      <view
+        class="rule-item {{selectedRule && selectedRule.id === item.id ? 'active' : ''}}"
+        wx:for="{{rules}}"
+        wx:key="id"
+        bindtap="selectRule"
+        data-item="{{item}}"
+      >
+        <view class="rule-amount">¥{{item.rechargeAmount}}</view>
+        <view class="rule-give" wx:if="{{item.giveAmount > 0}}">送¥{{item.giveAmount}}</view>
+        <view class="rule-give" wx:else>无赠送</view>
+      </view>
+    </view>
+    <view class="btn-primary" bindtap="handleRecharge" style="margin-top: 30rpx;">
+      立即充值
+    </view>
+  </view>
+
+  <!-- 办卡弹窗 -->
+  <view class="mask" wx:if="{{showMask}}" bindtap="hideMask"></view>
+  <view class="open-card-modal" wx:if="{{showMask}}">
+    <view class="modal-title">选择卡类型</view>
+    <view class="card-type-list">
+      <view class="card-type {{selectedCardType === 'ORDINARY' ? 'active' : ''}}" bindtap="selectCardType" data-type="ORDINARY">
+        <view class="type-name">普卡</view>
+        <view class="type-desc">享受基础折扣</view>
+      </view>
+      <view class="card-type silver {{selectedCardType === 'SILVER' ? 'active' : ''}}" bindtap="selectCardType" data-type="SILVER">
+        <view class="type-name">银卡</view>
+        <view class="type-desc">88折优惠</view>
+      </view>
+      <view class="card-type gold {{selectedCardType === 'GOLDEN' ? 'active' : ''}}" bindtap="selectCardType" data-type="GOLDEN">
+        <view class="type-name">金卡</view>
+        <view class="type-desc">80折优惠</view>
+      </view>
+    </view>
+    <view class="btn-primary" bindtap="handleOpenCard">确认办理</view>
+  </view>
+</view>

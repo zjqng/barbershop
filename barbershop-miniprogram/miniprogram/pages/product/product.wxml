@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="product-list">
+    <view class="product-item" wx:for="{{products}}" wx:key="id">
+      <image class="product-img" src="{{item.coverImg || '/images/default.png'}}" mode="aspectFill" />
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-sub">{{item.subtitle}}</text>
+        <view class="product-bottom">
+          <view class="price-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+          </view>
+          <view class="stock">库存: {{item.stock}}{{item.unit}}</view>
+        </view>
+      </view>
+      <view class="buy-btn" bindtap="goToBuy" data-item="{{item}}">购买</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{products.length === 0}}">
+    <text>暂无商品</text>
+  </view>
+</view>

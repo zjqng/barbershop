@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+
+  <!-- Logo 区域 -->
+  <view class="logo-section">
+    <view class="logo-wrap">
+      <text class="logo-icon">✂️</text>
+    </view>
+    <view class="shop-name">某某理发店</view>
+    <view class="shop-slogan">专业理发 · 品质服务</view>
+  </view>
+
+  <!-- 登录卡片 -->
+  <view class="login-card">
+    <view class="card-header">
+      <text class="card-title">欢迎登录</text>
+      <text class="card-subtitle">登录后享受完整服务</text>
+    </view>
+
+    <!-- 头像选择 -->
+    <view class="avatar-section">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar-img" src="{{avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+      </button>
+      <text class="avatar-tip">点击选择头像</text>
+    </view>
+
+    <!-- 昵称输入 -->
+    <view class="nickname-section">
+      <text class="nickname-label">昵称</text>
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="请输入昵称"
+        placeholder-class="nickname-placeholder"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="doLogin" disabled="{{loading || !nickname}}">
+      <text class="btn-text">确认登录</text>
+    </button>
+
+    <!-- 游客入口 -->
+    <view class="guest-entry" bindtap="guestEnter">
+      <text class="guest-text">暂不登录，先看看</text>
+    </view>
+  </view>
+
+  <!-- 协议说明 -->
+  <view class="agreement">
+    <text class="agreement-text">登录即表示同意</text>
+    <text class="agreement-link" bindtap="showAgreement">《用户服务协议》</text>
+  </view>
+</view>

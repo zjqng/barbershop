@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 'booking' ? 'active' : ''}}" bindtap="switchTab" data-tab="booking">预约订单</view>
+    <view class="tab {{currentTab === 'product' ? 'active' : ''}}" bindtap="switchTab" data-tab="product">商品订单</view>
+  </view>
+
+  <view class="order-list">
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>
