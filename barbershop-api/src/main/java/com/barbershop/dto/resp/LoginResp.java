@@ -16,5 +16,6 @@ public class LoginResp {
     private Long userId;       // 用户ID
     private String nickname;    // 昵称
     private String avatarUrl;   // 头像
+    private String phone;       // 手机号
     private String role;       // 角色
 }

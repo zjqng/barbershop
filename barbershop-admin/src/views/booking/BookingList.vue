@@ -27,6 +27,12 @@
     <div class="table-container">
       <el-table :data="tableData" v-loading="loading">
         <el-table-column prop="orderNo" label="预约单号" width="180" />
+        <el-table-column label="用户" width="150">
+          <template #default="{ row }">
+            <div>{{ row.userNickname || '-' }}</div>
+            <div style="color: #999; font-size: 12px;">{{ row.userPhone || '无手机号' }}</div>
+          </template>
+        </el-table-column>
         <el-table-column label="服务" min-width="140">
           <template #default="{ row }">{{ row.serviceName || '-' }}</template>
         </el-table-column>

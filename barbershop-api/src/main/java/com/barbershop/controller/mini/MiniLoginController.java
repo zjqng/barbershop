@@ -56,7 +56,7 @@ public class MiniLoginController {
         }
 
         String token = jwtUtil.generateToken(user.getId(), user.getNickname(), "USER");
-        return Result.success(new LoginResp(token, user.getId(), user.getNickname(), user.getAvatarUrl(), "USER"));
+        return Result.success(new LoginResp(token, user.getId(), user.getNickname(), user.getAvatarUrl(), user.getPhone(), "USER"));
     }
 
     @ApiOperation("微信登录并完善信息")
@@ -87,6 +87,10 @@ public class MiniLoginController {
         if (req.getAvatarUrl() != null && !req.getAvatarUrl().isEmpty()) {
             user.setAvatarUrl(req.getAvatarUrl());
         }
+        // 保存手机号
+        if (req.getPhone() != null && !req.getPhone().isEmpty()) {
+            user.setPhone(req.getPhone());
+        }
 
         if (isNew) {
             user.setMemberLevel(1);
@@ -99,7 +103,7 @@ public class MiniLoginController {
         }
 
         String token = jwtUtil.generateToken(user.getId(), user.getNickname(), "USER");
-        return Result.success(new LoginResp(token, user.getId(), user.getNickname(), user.getAvatarUrl(), "USER"));
+        return Result.success(new LoginResp(token, user.getId(), user.getNickname(), user.getAvatarUrl(), user.getPhone(), "USER"));
     }
 
     private String getOpenidFromWechat(String code) {

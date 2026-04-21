@@ -6,6 +6,7 @@ import com.barbershop.entity.MemberCard;
 import com.barbershop.entity.RechargeRule;
 import com.barbershop.entity.SysUser;
 import com.barbershop.mapper.AccountFlowMapper;
+import com.barbershop.service.MemberLevelService;
 import com.barbershop.mapper.MemberCardMapper;
 import com.barbershop.mapper.RechargeRuleMapper;
 import com.barbershop.mapper.SysUserMapper;
@@ -37,6 +38,9 @@ public class MemberController {
 
     @Autowired
     private AccountFlowMapper accountFlowMapper;
+
+    @Autowired
+    private MemberLevelService memberLevelService;
 
     @ApiOperation("会员列表")
     @GetMapping("/list")
@@ -162,6 +166,9 @@ public class MemberController {
         user.setTotalRecharge(user.getTotalRecharge().add(rule.getRechargeAmount()));
         sysUserMapper.updateById(user);
 
+        // 检查是否需要升级
+        memberLevelService.checkUpgrade(userId);
+
         return Result.success("充值成功，实到 ¥" + totalAmount);
     }
 
@@ -199,6 +206,9 @@ public class MemberController {
         SysUser user = sysUserMapper.selectById(userId);
         user.setTotalRecharge(user.getTotalRecharge().add(amount));
         sysUserMapper.updateById(user);
+
+        // 检查是否需要升级
+        memberLevelService.checkUpgrade(userId);
 
         return Result.success("充值成功");
     }

@@ -53,7 +53,7 @@ public class LoginController {
         // 生成 Token
         String token = jwtUtil.generateToken(admin.getId(), admin.getUsername(), admin.getRole());
 
-        return Result.success(new LoginResp(token, admin.getId(), admin.getUsername(), null, admin.getRole()));
+        return Result.success(new LoginResp(token, admin.getId(), admin.getUsername(), null, null, admin.getRole()));
     }
 
     @ApiOperation("获取当前登录用户信息")

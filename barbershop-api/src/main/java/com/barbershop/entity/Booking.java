@@ -30,6 +30,12 @@ public class Booking {
     @TableField(exist = false)
     private java.math.BigDecimal servicePrice; // 服务价格（关联查询）
 
+    @TableField(exist = false)
+    private String userNickname;   // 用户昵称（关联查询）
+
+    @TableField(exist = false)
+    private String userPhone;      // 用户手机号（关联查询）
+
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 

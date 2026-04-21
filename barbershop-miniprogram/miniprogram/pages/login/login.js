@@ -3,56 +3,102 @@ const app = getApp()
 Page({
   data: {
     loading: false,
+    // 老用户一键登录
+    isOldUser: false,
     nickname: '',
-    avatarUrl: ''
+    avatarUrl: '',
+    phoneNumber: '',
   },
 
   onLoad() {
-    console.log('[Login] 登录页加载')
+    const savedNickname = wx.getStorageSync('nickname')
+    const savedAvatar = wx.getStorageSync('avatarUrl')
+    const savedPhone = wx.getStorageSync('phone')
+
+    // 同时有头像+昵称+手机号 → 一键登录
+    if (savedNickname && savedNickname !== '游客' && savedAvatar && savedPhone) {
+      this.setData({
+        isOldUser: true,
+        nickname: savedNickname,
+        avatarUrl: savedAvatar,
+        phoneNumber: savedPhone
+      })
+    } else {
+      // 有头像昵称但没手机号，预填表单
+      if (savedNickname && savedNickname !== '游客' && savedAvatar) {
+        this.setData({
+          nickname: savedNickname,
+          avatarUrl: savedAvatar,
+          phoneNumber: savedPhone || ''
+        })
+      }
+    }
   },
 
-  // 选择头像
+  // 选择头像（新用户）
   onChooseAvatar(e) {
     console.log('[Login] 选择头像:', e.detail)
     const { avatarUrl } = e.detail
     this.setData({ avatarUrl })
   },
 
-  // 输入昵称
+  // 输入昵称（新用户）
   onNicknameInput(e) {
     this.setData({ nickname: e.detail.value })
   },
 
-  // 登录
-  doLogin() {
-    const { nickname, avatarUrl } = this.data
+  // 输入手机号
+  onPhoneInput(e) {
+    this.setData({ phoneNumber: e.detail.value })
+  },
 
-    if (!nickname || !nickname.trim()) {
-      wx.showToast({ title: '请输入昵称', icon: 'none' })
+  // 登录（统一入口）
+  doLogin() {
+    const { isOldUser, nickname, avatarUrl, phoneNumber } = this.data
+
+    // 手机号格式校验（11位数字）
+    if (!phoneNumber || !/^1\d{10}$/.test(phoneNumber.trim())) {
+      wx.showToast({ title: '请输入正确的手机号', icon: 'none' })
       return
+    }
+
+    // 老用户验证头像和昵称
+    if (isOldUser) {
+      if (!nickname || !avatarUrl) {
+        this.setData({ isOldUser: false })
+        wx.showToast({ title: '请重新输入信息', icon: 'none' })
+        return
+      }
+    } else {
+      // 新用户需填写昵称
+      if (!nickname || !nickname.trim()) {
+        wx.showToast({ title: '请输入昵称', icon: 'none' })
+        return
+      }
     }
 
     this.setData({ loading: true })
 
     wx.login({
       success: (loginRes) => {
-        console.log('[Login] wx.login 成功:', loginRes.code)
-
         if (!loginRes.code) {
           this.setData({ loading: false })
           wx.showToast({ title: '登录失败，请重试', icon: 'none' })
           return
         }
 
+        const requestData = {
+          code: loginRes.code,
+          nickname: nickname.trim(),
+          avatarUrl: avatarUrl || '',
+          phone: phoneNumber.trim()
+        }
+
         wx.request({
           url: `${app.globalData.baseUrl}/mini/login/wx`,
           method: 'POST',
           header: { 'Content-Type': 'application/json' },
-          data: {
-            code: loginRes.code,
-            nickname: nickname.trim(),
-            avatarUrl: avatarUrl || ''
-          },
+          data: requestData,
           success: (result) => {
             console.log('[Login] 响应:', result.data)
 
@@ -66,11 +112,19 @@ Page({
               wx.setStorageSync('avatarUrl', data.avatarUrl || '')
               wx.setStorageSync('isLoggedIn', true)
 
+              // 保存手机号
+              if (data.phone) {
+                wx.setStorageSync('phone', data.phone)
+              } else {
+                wx.setStorageSync('phone', phoneNumber.trim())
+              }
+
               app.globalData.token = data.token
               app.globalData.userInfo = {
                 userId: data.userId,
                 nickname: data.nickname,
-                avatarUrl: data.avatarUrl
+                avatarUrl: data.avatarUrl,
+                phone: data.phone || phoneNumber.trim()
               }
 
               wx.showToast({ title: '登录成功', icon: 'success' })
@@ -98,6 +152,15 @@ Page({
     })
   },
 
+  // 切换为新用户（老用户模式下点击修改）
+  switchToNewUser() {
+    this.setData({
+      isOldUser: false,
+      nickname: '',
+      avatarUrl: ''
+    })
+  },
+
   // 游客入口
   guestEnter() {
     wx.showModal({
@@ -118,6 +181,7 @@ Page({
     wx.removeStorageSync('userId')
     wx.removeStorageSync('nickname')
     wx.removeStorageSync('avatarUrl')
+    wx.removeStorageSync('phone')
     wx.removeStorageSync('isLoggedIn')
 
     wx.login({

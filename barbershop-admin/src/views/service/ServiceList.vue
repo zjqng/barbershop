@@ -278,7 +278,7 @@ onMounted(fetchData)
 }
 
 .avatar-uploader:hover {
-  border-color: #409EFF;
+  border-color: rgb(34, 137, 248);
 }
 
 .avatar {

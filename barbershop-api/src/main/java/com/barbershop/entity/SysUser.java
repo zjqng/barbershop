@@ -30,6 +30,8 @@ public class SysUser {
     @TableField(exist = false)
     private BigDecimal cardBalance;  // 会员卡余额
     private Integer status;          // 1正常 0禁用
+    private java.math.BigDecimal annualConsume;     // 当年累计消费
+    private java.time.LocalDate lastLevelEvalDate; // 上次等级评估日期
 
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
