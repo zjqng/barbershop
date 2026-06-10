@@ -39,7 +39,9 @@
       </div>
     </div>
 
-    <!-- 修改密码弹窗 -->
+    <div class="icp-record">
+      <a href="https://beian.miit.gov.cn/" target="_blank">黔ICP备2026008921号</a>
+    </div>
     <el-dialog v-model="showChangePwd" title="修改密码" width="400px" append-to-body>
       <el-form ref="changePwdRef" :model="changePwdForm" :rules="changePwdRules" label-width="80px">
         <el-form-item label="旧密码" prop="oldPwd">
@@ -163,6 +165,8 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* 确保定位的子元素相对容器计算 */
+  position: relative; 
 }
 
 .login-box {
@@ -194,5 +198,24 @@ const handleLogin = async () => {
 .tips {
   color: #999;
   font-size: 12px;
+}
+
+/* === 新增：ICP备案号的 CSS 样式 === */
+.icp-record {
+  position: absolute;
+  bottom: 2vh; /* 距离底部距离 */
+  width: 100%;
+  text-align: center;
+  
+  a {
+    color: rgba(255, 255, 255, 0.6); /* 半透明白色，融合背景 */
+    font-size: 14px;
+    text-decoration: none; /* 去掉下划线 */
+    transition: color 0.3s; /* 添加平滑过渡动画 */
+    
+    &:hover {
+      color: rgba(255, 255, 255, 1); /* 鼠标放上去变纯白 */
+    }
+  }
 }
 </style>
